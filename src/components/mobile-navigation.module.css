@@ -1,0 +1,84 @@
+.toggle {
+  display: none;
+}
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 72px 24px;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f0f7f4;
+  color: var(--ink);
+}
+.dialog[open] {
+  display: flex;
+}
+.dialog::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+}
+.links {
+  width: min(560px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+.links a {
+  display: block;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: clamp(20px, 4vw, 32px);
+  line-height: 1.4;
+}
+.links a:hover,
+.links a:focus-visible,
+.links a[aria-current] {
+  color: var(--teal);
+  background: var(--mint);
+}
+.links a[aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .dialog {
+    background: rgb(240 247 244 / 80%);
+  }
+  .dialog::backdrop {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+@media (max-width: 1279px) {
+  .toggle {
+    display: inline-flex;
+  }
+}
+@media (max-height: 480px) {
+  .dialog {
+    padding-block: 56px;
+  }
+  .links {
+    gap: 8px;
+  }
+  .links a {
+    font-size: 20px;
+    padding: 8px;
+  }
+}

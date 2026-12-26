@@ -1,0 +1,153 @@
+.items {
+  max-height: clamp(158px, 36dvh, 375px);
+  overflow: auto;
+  margin: 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-padding-top: 42px;
+}
+
+.items table {
+  min-width: 890px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.items :is(th, td) {
+  padding: 8px 10px;
+}
+
+.items thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.items th:first-child {
+  position: sticky;
+  left: 0;
+  width: clamp(112px, 23vw, 230px);
+  box-shadow: 1px 0 var(--line);
+}
+
+.items tbody tr {
+  --row-bg: #fff;
+}
+
+.items tbody tr:nth-child(even) {
+  --row-bg: var(--bg);
+}
+
+.items tbody tr.added {
+  --row-bg: var(--mint);
+}
+
+.items tbody :is(th, td) {
+  background: var(--row-bg);
+}
+
+.items tbody th {
+  z-index: 1;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.items thead th:first-child {
+  z-index: 3;
+}
+
+.items :is(input, textarea, select) {
+  font-size: 13px;
+  min-height: 44px;
+  padding: 6px;
+}
+
+.items input {
+  width: 88px;
+}
+
+.items textarea {
+  display: block;
+  height: 52px;
+  resize: none;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.discount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.items .lineError {
+  max-width: 112px;
+  color: #9e3434;
+  white-space: normal;
+}
+
+.items [aria-invalid="true"] {
+  border-color: #9e3434;
+}
+
+.scrollHint {
+  display: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.totals {
+  display: grid;
+  justify-content: end;
+  gap: 3px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.totals dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.grandTotal {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+.returnTable :is(th, td) {
+  padding: 6px 12px;
+}
+
+.returnTable tbody th {
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.returnTable input {
+  width: 80px;
+}
+
+@media (max-width: 999px) {
+  .scrollHint {
+    display: block;
+  }
+}
